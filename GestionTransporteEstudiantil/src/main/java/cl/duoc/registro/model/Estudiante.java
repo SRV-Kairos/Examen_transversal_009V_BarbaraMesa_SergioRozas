@@ -1,0 +1,63 @@
+package cl.duoc.registro.model;
+
+import java.time.LocalDate;
+import java.time.Period;
+
+public class Estudiante extends Persona {
+
+    private String curso;
+    private LocalDate fechaInicio;
+    private LocalDate fechaTermino;
+    private LocalDate fechaNacimiento;
+
+    public Estudiante (String nombre, String apellido, String rut,
+                       String direccion, String telefono){
+        super(nombre, apellido, rut, direccion, telefono);
+        setCurso(curso);
+        setFechaInicio(fechaInicio);
+        setFechaTermino(fechaTermino);
+        setFechaNacimiento(fechaNacimiento);
+    }
+
+    public String getCurso() {return curso;}
+
+    public void setCurso(String curso) {
+        if (curso == null || curso.isBlank()) {
+            throw new IllegalArgumentException("El curso no puede estar vacío.");
+        }
+        this.curso = curso.trim();
+    }
+
+    public LocalDate getFechaInicio() {return fechaInicio;}
+
+    public void setFechaInicio(LocalDate fechaInicio) {
+        if (fechaInicio == null) {
+            throw new IllegalArgumentException("La fecha de inicio no puede estar vacía.");
+        }
+        this.fechaInicio = fechaInicio;
+    }
+
+    public LocalDate getFechaTermino() {return fechaTermino;}
+
+    public void setFechaTermino(LocalDate fechaTermino) {
+        this.fechaTermino = fechaTermino;
+    }
+
+    public LocalDate getFechaNacimiento() {return fechaNacimiento;}
+
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+        if (fechaNacimiento == null) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede estar vacía.");
+        }else if (fechaNacimiento.isAfter(LocalDate.now())){
+            throw new IllegalArgumentException("La fecha de nacimiento no es válida.");
+        }
+        this.fechaNacimiento = fechaNacimiento;
+    }
+
+    /**Cálculo de edad **/
+
+    public int getEdad() {
+        return Period.between(fechaNacimiento, LocalDate.now()).getYears();
+    }
+
+}

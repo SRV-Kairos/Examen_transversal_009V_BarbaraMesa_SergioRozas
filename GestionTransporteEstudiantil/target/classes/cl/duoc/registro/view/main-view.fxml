@@ -16,7 +16,7 @@
     <VBox fillWidth="false" layoutX="10.285714285714286" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="253.0" spacing="12.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="60.0">
         <children>
             <Label text="Gestion de Transporte Escolar" />
-            <Label text="Administracion de alumnos, transportistas y vehículos" wrapText="true" />
+            <Label text="Administracion de estudiantes, transportistas y vehículos" wrapText="true" />
          <Separator prefWidth="200.0" />
          <Label fx:id="lblManejarRegistros" prefHeight="17.0" prefWidth="157.0" text="Manejar Registros">
             <VBox.margin>
@@ -27,7 +27,19 @@
             <children>
                <ButtonBar prefHeight="40.0" prefWidth="200.0">
                  <buttons>
-                   <Button fx:id="btnNuevoRegistro" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#nuevoRegistro" prefHeight="25.0" prefWidth="219.0" text="Nuevo Registro" textAlignment="JUSTIFY">
+                   <Button fx:id="btnNuevoRegistro"
+                           alignment="CENTER"
+                           contentDisplay="CENTER"
+                           maxHeight="-Infinity"
+                           maxWidth="-Infinity"
+                           minHeight="-Infinity"
+                           minWidth="-Infinity"
+                           mnemonicParsing="false"
+                           onAction="#nuevoRegistro"
+                           prefHeight="25.0"
+                           prefWidth="219.0"
+                           text="Nuevo Registro"
+                           textAlignment="JUSTIFY">
                         <opaqueInsets>
                            <Insets />
                         </opaqueInsets>
@@ -61,12 +73,21 @@
             </VBox.margin>
          </Label>
          <ComboBox fx:id="cmbBusqueda" onAction="#cmbBusqueda" prefWidth="150.0" promptText="Seleccionar..." />
-         <TextField fx:id="txtBusqueda" prefHeight="25.0" prefWidth="194.0" />
+         <TextField fx:id="txtBusqueda" onAction="#ejecutarBusqueda" prefHeight="25.0" prefWidth="194.0" />
          <HBox alignment="CENTER">
             <children>
                <ButtonBar prefHeight="40.0" prefWidth="200.0">
                  <buttons>
-                   <Button fx:id="btnBusqueda" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#buscar" prefHeight="25.0" prefWidth="219.0" snapToPixel="false" text="Buscar Registro" textAlignment="CENTER" />
+                   <Button fx:id="btnBusqueda"
+                           alignment="CENTER"
+                           contentDisplay="CENTER"
+                           mnemonicParsing="false"
+                           onAction="#buscar"
+                           prefHeight="25.0"
+                           prefWidth="219.0"
+                           snapToPixel="false"
+                           text="Buscar Registro"
+                           textAlignment="CENTER" />
                  </buttons>
                </ButtonBar>
             </children>
@@ -98,7 +119,7 @@
                     <Button fx:id="btnMostrarVehiculos" maxWidth="Infinity" onAction="#mostrarVehiculos" text="Vehículos" HBox.hgrow="ALWAYS" />
                     <Button fx:id="btnMostrarTransportistas" maxWidth="Infinity" onAction="#mostrarTransportistas" text="Transportistas" HBox.hgrow="ALWAYS" />
                     <Button fx:id="btnMostrarApoderados" maxWidth="Infinity" onAction="#mostrarApoderados" text="Apoderados" HBox.hgrow="ALWAYS" />
-                    <Button fx:id="btnMostrarAlumnos" maxWidth="Infinity" onAction="#mostrarAlumnos" text="Alumnos" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMostrarEstudiantes" maxWidth="Infinity" onAction="#mostrarEstudiantes" text="Estudiantes" HBox.hgrow="ALWAYS" />
                 </children>
             </HBox>
 

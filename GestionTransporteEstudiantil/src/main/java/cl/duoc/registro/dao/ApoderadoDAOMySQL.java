@@ -14,7 +14,7 @@ public class ApoderadoDAOMySQL implements ApoderadoDAO{
 
         String sql = "SELECT a.id, a.nombre, a.apellido, " +
                 "a.rut, a.direccion, a.telefono, a.email " +
-                "FROM apoderado a " +
+                "FROM t_apoderado a " +
                 "ORDER BY a.id";
 
         List<Apoderado> apoderados = new ArrayList<>();
@@ -101,7 +101,7 @@ public class ApoderadoDAOMySQL implements ApoderadoDAO{
     public void insertar(Apoderado apoderado) throws PersistenciaException {
 
         String sql = "INSERT INTO t_apoderado " +
-                "(nombre, apellido, rut, direccon, telefono, email) " +
+                "(nombre, apellido, rut, direccion, telefono, email) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection cn = ConexionBD.getConnection();

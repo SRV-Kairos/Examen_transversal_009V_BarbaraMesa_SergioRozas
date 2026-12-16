@@ -10,7 +10,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.DatePicker?>
 
+<?import javafx.scene.control.TableView?>
 <AnchorPane maxHeight="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.registro.controller.FormularioController">
    <children>
       <VBox layoutX="14.0" layoutY="14.0" prefHeight="150.0" prefWidth="1100.0" spacing="5.0">
@@ -33,7 +35,7 @@
          </padding>
          <children>
             <Separator prefWidth="200.0" />
-            <Label fx:id="lblTituloConjunto1" />
+            <Label fx:id="lblTituloConjunto1" alignment="CENTER" />
             <HBox prefHeight="251.0" prefWidth="1079.0" spacing="5.0">
                <children>
                   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="530.0">
@@ -110,7 +112,7 @@
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
                <children>
-                  <Label fx:id="lblTituloConjunto2" prefHeight="17.0" prefWidth="323.0" />
+                  <Label fx:id="lblTituloConjunto2" alignment="CENTER" prefHeight="17.0" prefWidth="323.0" />
                   <HBox prefHeight="251.0" prefWidth="1079.0" spacing="5.0">
                      <children>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="530.0">
@@ -131,6 +133,10 @@
                                  <children>
                                     <Label fx:id="lblCampo8" />
                                     <TextField fx:id="txtCampo8" />
+                                    <DatePicker fx:id="dpCampo8"
+                                                visible="false"
+                                                managed="false"
+                                                promptText="Seleccionar fecha"/>
                                  </children>
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -140,6 +146,10 @@
                                  <children>
                                     <Label fx:id="lblCampo10" />
                                     <TextField fx:id="txtCampo10" />
+                                    <ComboBox fx:id="cmbCampo10"
+                                              visible="false"
+                                              managed="false"
+                                              promptText="Seleccionar apoderado"/>
                                  </children>
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -153,6 +163,10 @@
                                  <children>
                                     <Label fx:id="lblCampo7" />
                                     <TextField fx:id="txtCampo7" />
+                                    <DatePicker fx:id="dpCampo7"
+                                                visible="false"
+                                                managed="false"
+                                                promptText="Seleccionar fecha"/>
                                  </children>
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -162,6 +176,18 @@
                                  <children>
                                     <Label fx:id="lblCampo9" />
                                     <TextField fx:id="txtCampo9" />
+                                    <DatePicker fx:id="dpCampo9"
+                                                visible="false"
+                                                managed="false"
+                                                promptText="Seleccionar fecha"/>
+                                    <DatePicker fx:id="dpCampo92"
+                                                visible="false"
+                                                managed="false"
+                                                promptText="Fecha de nacimiento"/>
+                                    <ComboBox fx:id="cmbCampo9"
+                                              visible="false"
+                                              managed="false"
+                                              promptText="Seleccionar vehículo"/>
                                  </children>
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -171,6 +197,10 @@
                                  <children>
                                     <Label fx:id="lblCampo11" />
                                     <TextField fx:id="txtCampo11" />
+                                    <ComboBox fx:id="cmbCampo11"
+                                              visible="false"
+                                              managed="false"
+                                              promptText="Seleccionar vehículo"/>
                                  </children>
                                  <padding>
                                     <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

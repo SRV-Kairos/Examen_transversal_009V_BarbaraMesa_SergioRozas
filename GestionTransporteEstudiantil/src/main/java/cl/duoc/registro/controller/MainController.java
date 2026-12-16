@@ -5,11 +5,17 @@ import cl.duoc.registro.model.*;
 import cl.duoc.registro.dao.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import cl.duoc.registro.controller.FormularioController;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -23,10 +29,41 @@ public class MainController {
 
     // Cambios de Vista
 
+    public void editarRegistro(ActionEvent actionEvent) {
+    }
 
-    //
+    @FXML
+    public void nuevoRegistro() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "../view/formulario-view.fxml"
+                    )
+            );
 
+            Parent root = loader.load();
 
+            FormularioController controller = loader.getController();
+            controller.setMainController(this);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar nuevo elemento");
+            ventana.initOwner(tablaRegistros.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            Scene escena = new Scene(root);
+            ventana.setScene(escena);
+            ventana.showAndWait();
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error");
+            alerta.setHeaderText("No se pudo abrir el formulario");
+            alerta.setContentText(e.toString());
+            alerta.showAndWait();
+        }
+    }
 
 
 
@@ -42,7 +79,7 @@ public class MainController {
     @FXML
     private Button btnEditarRegistro;
 
-    private void configurarTablaAlumnos() {
+    public void configurarTablaEstudiantes() {
         tablaRegistros.getColumns().clear();
 
         TableColumn<Object, Integer> colID = new TableColumn<> ("ID");
@@ -60,10 +97,22 @@ public class MainController {
         TableColumn<Object, String> colCurso = new TableColumn<>("Curso");
         colCurso.setCellValueFactory(new PropertyValueFactory<>("curso"));
 
+        TableColumn<Object, LocalDate> colFechaInicio = new TableColumn<>("Fecha de Inicio");
+        colFechaInicio.setCellValueFactory(new PropertyValueFactory<>("fechaInicio"));
+
+        TableColumn<Object, LocalDate> colFechaTermino = new TableColumn<>("Fecha Termino");
+        colFechaTermino.setCellValueFactory(new PropertyValueFactory<>("fechaTermino"));
+
         TableColumn<Object, LocalDate> colNacimiento =
                 new TableColumn<>("Nacimiento");
         colNacimiento.setCellValueFactory(
                 new PropertyValueFactory<>("fechaNacimiento"));
+
+        TableColumn<Object, Integer> colApoderado = new TableColumn<>("ID Apoderado");
+        colApoderado.setCellValueFactory(new PropertyValueFactory<>("idApoderado"));
+
+        TableColumn<Object, Integer> colVehiculo = new TableColumn<>("ID Vehiculo");
+        colVehiculo.setCellValueFactory(new PropertyValueFactory<>("idVehiculo"));
 
         tablaRegistros.getColumns().addAll(
                 colID,
@@ -71,12 +120,18 @@ public class MainController {
                 colApellido,
                 colRut,
                 colCurso,
-                colNacimiento
+                colFechaInicio,
+                colFechaTermino,
+                colNacimiento,
+                colApoderado,
+                colVehiculo
         );
+
+        cargarEstudiantes();
 
     }
 
-    private void configurarTablaVehiculos() {
+    public void configurarTablaVehiculos() {
         tablaRegistros.getColumns().clear();
 
         TableColumn<Object, Integer> colID = new TableColumn<> ("ID");
@@ -92,7 +147,7 @@ public class MainController {
         colColor.setCellValueFactory(new PropertyValueFactory<>("color"));
 
         TableColumn<Object, LocalDate> colRevision = new TableColumn<>("Revision Técnica");
-        colRevision.setCellValueFactory(new PropertyValueFactory<>("revisonTecnica"));
+        colRevision.setCellValueFactory(new PropertyValueFactory<>("revisionTecnica"));
 
         TableColumn<Object, Integer> colCapacidad = new TableColumn<>("Capacidad");
         colCapacidad.setCellValueFactory(new PropertyValueFactory<>("capacidadEstudiantes"));
@@ -105,9 +160,11 @@ public class MainController {
                 colRevision,
                 colCapacidad
         );
+
+        cargarVehiculos();
     }
 
-    private void configurarTablaTransportistas() {
+    public void configurarTablaTransportistas() {
         tablaRegistros.getColumns().clear();
 
         TableColumn<Object, Integer> colID = new TableColumn<> ("ID");
@@ -122,8 +179,14 @@ public class MainController {
         TableColumn<Object, String> colRut = new TableColumn<>("Rut");
         colRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
 
+        TableColumn<Object, String> colDireccion = new TableColumn<>("Direccion");
+        colDireccion.setCellValueFactory(new PropertyValueFactory<>("direccion"));
+
+        TableColumn<Object, String> colTelefono = new TableColumn<>("Telefono");
+        colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
+
         TableColumn<Object, String> colLicencia = new TableColumn<>("Licencia");
-        colLicencia.setCellValueFactory(new PropertyValueFactory<>("licencia"));
+        colLicencia.setCellValueFactory(new PropertyValueFactory<>("tipoLicencia"));
 
         TableColumn<Object, LocalDate> colVigencia = new TableColumn<>("Vigencia Licencia");
         colVigencia.setCellValueFactory(new PropertyValueFactory<>("vigenciaLicencia"));
@@ -138,15 +201,19 @@ public class MainController {
                 colID,
                 colNombre,
                 colApellido,
+                colDireccion,
+                colTelefono,
                 colRut,
                 colLicencia,
                 colVigencia,
                 colEmail,
                 colVehiculo
         );
+
+        cargarTransportistas();
     }
 
-    private void configurarTablaApoderados() {
+    public void configurarTablaApoderados() {
         tablaRegistros.getColumns().clear();
 
         TableColumn<Object, Integer> colID = new TableColumn<> ("ID");
@@ -180,6 +247,8 @@ public class MainController {
                 colTelefono,
                 colEmail
         );
+
+        cargarApoderados();
     }
 
     // Mensaje de error con ventana
@@ -198,7 +267,7 @@ public class MainController {
     // Metodos para Cargar
     //===========================
 
-    private void cargarAlumnos() {
+    private void cargarEstudiantes() {
 
         try {
             List<Estudiante> estudiantes = estudianteDAO.obtenerTodos();
@@ -211,7 +280,7 @@ public class MainController {
             tablaRegistros.setItems(datos);
         } catch (PersistenciaException e) {
 
-            mostrarError("No se pudieron cargar los alumnos", e);
+            mostrarError("No se pudieron cargar los estudiantes", e);
         }
     }
 
@@ -272,9 +341,9 @@ public class MainController {
 
 
     @FXML
-    private void mostrarAlumnos() {
-        configurarTablaAlumnos();
-        cargarAlumnos();
+    private void mostrarEstudiantes() {
+        configurarTablaEstudiantes();
+        cargarEstudiantes();
     }
 
     @FXML
@@ -295,16 +364,16 @@ public class MainController {
         cargarApoderados();
     }
 
-    public void editarRegistro(ActionEvent actionEvent) {
+
+
+    @FXML
+    private void importar(ActionEvent event) {
+        mostrarAlerta("Error", "La importación todavía no está implementada.");
     }
 
-    public void nuevoRegistro(ActionEvent actionEvent) {
-    }
-
-    public void importar(ActionEvent actionEvent) {
-    }
-
-    public void exportar(ActionEvent actionEvent) {
+    @FXML
+    private void exportar(ActionEvent event) {
+        mostrarAlerta("Error","La exportación todavía no está implementada.");
     }
 
     public void cmbBusqueda(ActionEvent actionEvent) {
@@ -316,5 +385,66 @@ public class MainController {
     public void buscar(ActionEvent actionEvent) {
     }
 
-    public void eliminarRegistro() {}
+    @FXML
+    public void eliminarRegistro() {
+
+        Object seleccionado = tablaRegistros.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarAlerta("Selección requerida",
+                    "Debes seleccionar un registro para eliminar.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("¿Deseas eliminar este registro?");
+        confirmacion.setContentText("Esta acción no se puede deshacer.");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.OK) {
+            return;
+        }
+
+        try {
+
+            if (seleccionado instanceof Estudiante) {
+                Estudiante estudiante = (Estudiante) seleccionado;
+                estudianteDAO.eliminar(estudiante.getId());
+                configurarTablaEstudiantes();
+
+            } else if (seleccionado instanceof Transportista) {
+                Transportista transportista = (Transportista) seleccionado;
+                transportistaDAO.eliminar(transportista.getId());
+                configurarTablaTransportistas();
+
+            } else if (seleccionado instanceof Apoderado) {
+                Apoderado apoderado = (Apoderado) seleccionado;
+                apoderadoDAO.eliminar(apoderado.getId());
+                configurarTablaApoderados();
+
+            } else if (seleccionado instanceof Vehiculo) {
+                Vehiculo vehiculo = (Vehiculo) seleccionado;
+                vehiculoDAO.eliminar(vehiculo.getId());
+                configurarTablaVehiculos();
+            }
+
+            mostrarAlerta("Eliminación exitosa",
+                    "El registro fue eliminado correctamente.");
+
+        } catch (PersistenciaException e) {
+            mostrarError("No se pudo eliminar el registro", e);
+        }
+    }
+
+    private void mostrarAlerta(String titulo, String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
+
+    public void ejecutarBusqueda(ActionEvent actionEvent) {
+    }
 }

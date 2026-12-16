@@ -13,7 +13,7 @@ public class TransportistaDAOMySQL implements TransportistaDAO {
     @Override
     public List<Transportista> obtenerTodos() throws PersistenciaException {
 
-        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut " +
+        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut, " +
                 "p.direccion, p.telefono, " +
                 "t.tipo_licencia, t.vigencia_licencia, " +
                 "t.email, t.fk_id_vehiculo " +
@@ -214,7 +214,7 @@ public class TransportistaDAOMySQL implements TransportistaDAO {
                 "direccion = ?, telefono = ? " +
                 "WHERE id = ?";
 
-        String sqlTransportista = "UPDATE t_persona SET " +
+        String sqlTransportista = "UPDATE t_transportista SET " +
                 "tipo_licencia = ?, vigencia_licencia = ?, " +
                 "email = ?, fk_id_vehiculo = ? " +
                 "WHERE id = ?";

@@ -1,5 +1,7 @@
 package cl.duoc.registro.model;
 
+import cl.duoc.registro.dao.PersistenciaException;
+
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -51,12 +53,16 @@ public class Estudiante extends Persona {
     public LocalDate getFechaNacimiento() {return fechaNacimiento;}
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
+
         if (fechaNacimiento == null) {
-            throw new IllegalArgumentException("La fecha de nacimiento no puede estar vacía.");
+            throw new IllegalArgumentException ("La fecha de nacimiento no puede estar vacía.");
         }else if (fechaNacimiento.isAfter(LocalDate.now())){
             throw new IllegalArgumentException("La fecha de nacimiento no es válida.");
         }
+
+
         this.fechaNacimiento = fechaNacimiento;
+
     }
 
     public int getIdApoderado(){return idApoderado;}

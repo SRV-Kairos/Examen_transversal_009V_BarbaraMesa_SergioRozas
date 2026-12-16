@@ -14,7 +14,7 @@ public class VehiculoDAOMySQL implements VehiculoDAO{
 
         String sql = "SELECT v.id, v.patente, v.modelo, " +
                 "v.color, v.revision_tecnica, v.capacidad_estudiantes " +
-                "FROM vehiculo v " +
+                "FROM t_vehiculo v " +
                 "ORDER BY v.id";
 
         List<Vehiculo> vehiculos = new ArrayList<>();

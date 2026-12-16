@@ -13,10 +13,10 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
     @Override
     public List<Estudiante> obtenerTodos() throws PersistenciaException {
 
-        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut " +
+        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut, " +
                 "p.direccion, p.telefono, " +
-                "e.curso, e.fecha_nacimiento, e.fecha_inicio, " +
-                "e.fecha_termino, e.fk_id_apoderado, e.fk_id_vehiculo " +
+                "e.curso, e.fecha_inicio, e.fecha_termino, " +
+                "e.fecha_nacimiento, e.fk_id_apoderado, e.fk_id_vehiculo " +
                 "FROM t_persona p " +
                 "INNER JOIN t_estudiante e " +
                 "ON p.id = e.id " +
@@ -36,11 +36,11 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
                         rs.getString("direccion"),
                         rs.getString("telefono"),
                         rs.getString("curso"),
-                        rs.getDate("fecha_nacimiento").toLocalDate(),
                         rs.getDate("fecha_inicio").toLocalDate(),
                         rs.getDate("fecha_termino") != null
                                 ? rs.getDate("fecha_termino").toLocalDate()
                                 : null,
+                        rs.getDate("fecha_nacimiento").toLocalDate(),
                         rs.getInt("fk_id_apoderado"),
                         rs.getInt("fk_id_vehiculo")
                 );
@@ -92,10 +92,10 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
             );
         }
 
-        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut " +
+        String sql = "SELECT p.id, p.nombre, p.apellido, p.rut, " +
                 "p.direccion, p.telefono, " +
-                "e.curso, e.fecha_nacimiento, e.fecha_inicio, " +
-                "e.fecha_termino, e.fk_id_apoderado, e.fk_id_vehiculo " +
+                "e.curso, e.fecha_inicio, e.fecha_termino, " +
+                "e.fecha_nacimiento, e.fk_id_apoderado, e.fk_id_vehiculo " +
                 "FROM t_persona p " +
                 "INNER JOIN t_estudiante e " +
                 "ON p.id = e.id " +
@@ -117,11 +117,11 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
                             rs.getString("direccion"),
                             rs.getString("telefono"),
                             rs.getString("curso"),
-                            rs.getDate("fecha_nacimiento").toLocalDate(),
                             rs.getDate("fecha_inicio").toLocalDate(),
                             rs.getDate("fecha_termino") != null
                                     ? rs.getDate("fecha_termino").toLocalDate()
                                     : null,
+                            rs.getDate("fecha_nacimiento").toLocalDate(),
                             rs.getInt("fk_id_apoderado"),
                             rs.getInt("fk_id_vehiculo")
                     );
@@ -232,8 +232,8 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
                 "direccion = ?, telefono = ? " +
                 "WHERE id = ?";
 
-        String sqlTransportista = "UPDATE t_persona SET " +
-                "curso = ?, fecha_inicio = ?, fecha_termino, " +
+        String sqlEstudiante = "UPDATE t_estudiante SET " +
+                "curso = ?, fecha_inicio = ?, fecha_termino = ?, " +
                 "fecha_nacimiento = ?, fk_id_apoderado = ?, fk_id_vehiculo = ? " +
                 "WHERE id = ?";
 
@@ -271,7 +271,7 @@ public class EstudianteDAOMySQL implements EstudianteDAO{
 
                 // Actualizar los datos particulares del transportista
 
-                try (PreparedStatement ps = cn.prepareStatement(sqlTransportista)) {
+                try (PreparedStatement ps = cn.prepareStatement(sqlEstudiante)) {
 
                     cargarParametrosEstudiante(ps, estudiante);
                     ps.setInt(7, estudiante.getId());

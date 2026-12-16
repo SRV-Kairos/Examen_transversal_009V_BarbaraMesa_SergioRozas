@@ -1,5 +1,7 @@
 package cl.duoc.registro.model;
 
+import cl.duoc.registro.dao.PersistenciaException;
+
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -9,14 +11,19 @@ public class Estudiante extends Persona {
     private LocalDate fechaInicio;
     private LocalDate fechaTermino;
     private LocalDate fechaNacimiento;
+    private int idApoderado;
+    private int idVehiculo;
 
-    public Estudiante (String nombre, String apellido, String rut,
-                       String direccion, String telefono){
+    public Estudiante (String nombre, String apellido, String rut, String direccion,
+                       String telefono, String curso, LocalDate fechaInicio,
+                       LocalDate fechaTermino, LocalDate fechaNacimiento,int idApoderado , int idVehiculo){
         super(nombre, apellido, rut, direccion, telefono);
         setCurso(curso);
         setFechaInicio(fechaInicio);
         setFechaTermino(fechaTermino);
         setFechaNacimiento(fechaNacimiento);
+        setIdApoderado(idApoderado);
+        setIdVehiculo(idVehiculo);
     }
 
     public String getCurso() {return curso;}
@@ -46,12 +53,34 @@ public class Estudiante extends Persona {
     public LocalDate getFechaNacimiento() {return fechaNacimiento;}
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
+
         if (fechaNacimiento == null) {
-            throw new IllegalArgumentException("La fecha de nacimiento no puede estar vacía.");
+            throw new IllegalArgumentException ("La fecha de nacimiento no puede estar vacía.");
         }else if (fechaNacimiento.isAfter(LocalDate.now())){
             throw new IllegalArgumentException("La fecha de nacimiento no es válida.");
         }
+
+
         this.fechaNacimiento = fechaNacimiento;
+
+    }
+
+    public int getIdApoderado(){return idApoderado;}
+
+    public void setIdApoderado (int idApoderado) {
+        if (idApoderado <= 0) {
+            throw new IllegalArgumentException("El ID del apoderado debe ser positivo.");
+        }
+        this.idApoderado = idApoderado;
+    }
+
+    public int getIdVehiculo(){return idVehiculo;}
+
+    public void setIdVehiculo (int idVehiculo) {
+        if (idVehiculo <= 0) {
+            throw new IllegalArgumentException("El ID del vehiculo debe ser positivo.");
+        }
+        this.idVehiculo = idVehiculo;
     }
 
     /**Cálculo de edad **/

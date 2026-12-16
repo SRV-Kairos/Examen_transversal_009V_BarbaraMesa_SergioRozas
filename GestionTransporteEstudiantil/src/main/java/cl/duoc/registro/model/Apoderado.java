@@ -10,8 +10,8 @@ public class Apoderado {
     private String telefono;
     private String email;
 
-    public Apoderado(String nombre, String apellido, String rut,
-                     String direccion, String telefono, String email) {
+    public Apoderado(String nombre, String apellido, String rut, String direccion,
+                     String telefono, String email) {
         setNombre(nombre);
         setApellido(apellido);
         setRut(rut);

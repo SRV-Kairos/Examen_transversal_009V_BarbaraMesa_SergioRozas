@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane maxHeight="-Infinity" prefHeight="800.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.registro.controller.MainController">
+    <VBox fillWidth="false" layoutX="10.285714285714286" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="253.0" spacing="12.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="60.0">
+        <children>
+            <Label text="Gestion de Transporte Escolar" />
+            <Label text="Administracion de alumnos, transportistas y vehículos" wrapText="true" />
+         <Separator prefWidth="200.0" />
+         <Label fx:id="lblManejarRegistros" prefHeight="17.0" prefWidth="157.0" text="Manejar Registros">
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin>
+         </Label>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnNuevoRegistro" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#nuevoRegistro" prefHeight="25.0" prefWidth="219.0" text="Nuevo Registro" textAlignment="JUSTIFY">
+                        <opaqueInsets>
+                           <Insets />
+                        </opaqueInsets>
+                     </Button>
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnEditarRegistro" minHeight="-Infinity" minWidth="40.0" mnemonicParsing="false" onAction="#editarRegistro" prefHeight="25.0" prefWidth="219.0" text="Editar Registro" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnEliminarRegistro" mnemonicParsing="false" onAction="#eliminarRegistro" prefHeight="25.0" prefWidth="219.0" text="Eliminar Registro" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <Separator prefWidth="200.0" />
+         <Label prefHeight="17.0" prefWidth="226.0" text="Busqueda" textAlignment="CENTER">
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin>
+         </Label>
+         <ComboBox fx:id="cmbBusqueda" onAction="#cmbBusqueda" prefWidth="150.0" promptText="Seleccionar..." />
+         <TextField fx:id="txtBusqueda" onAction="#ejecutarBusqueda" prefHeight="25.0" prefWidth="194.0" />
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnBusqueda" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#buscar" prefHeight="25.0" prefWidth="219.0" snapToPixel="false" text="Buscar Registro" textAlignment="CENTER" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <Separator prefWidth="200.0" />
+         <Label fx:id="lblResumen" text="Resumen">
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin>
+         </Label>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnResumen" mnemonicParsing="false" onAction="#resumen" prefHeight="25.0" prefWidth="219.0" text="Ver Resumen" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <Separator prefWidth="200.0" />
+        </children>
+    </VBox>
+
+    <VBox spacing="10.0" AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="270.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="60.0">
+
+        <children>
+            <HBox alignment="CENTER" spacing="15.0">
+                <children>
+                    <Button fx:id="btnMostrarVehiculos" maxWidth="Infinity" onAction="#mostrarVehiculos" text="Vehículos" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMostrarTransportistas" maxWidth="Infinity" onAction="#mostrarTransportistas" text="Transportistas" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMostrarApoderados" maxWidth="Infinity" onAction="#mostrarApoderados" text="Apoderados" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMostrarAlumnos" maxWidth="Infinity" onAction="#mostrarAlumnos" text="Alumnos" HBox.hgrow="ALWAYS" />
+                </children>
+            </HBox>
+
+            <TableView fx:id="tablaRegistros" VBox.vgrow="ALWAYS" />
+        </children>
+    </VBox>
+   <VBox layoutX="5.0" layoutY="748.0" prefHeight="161.0" prefWidth="262.0" AnchorPane.bottomAnchor="40.0" AnchorPane.leftAnchor="5.0">
+      <children>
+         <Label fx:id="lblRespaldo" prefHeight="17.0" prefWidth="135.0" text="Respaldo de Informacion">
+            <VBox.margin>
+               <Insets left="10.0" />
+            </VBox.margin>
+         </Label>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnImportar" mnemonicParsing="false" onAction="#importar" prefHeight="25.0" prefWidth="247.0" text="Importar Datos" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+         <HBox alignment="CENTER">
+            <children>
+               <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                 <buttons>
+                   <Button fx:id="btnExportar" mnemonicParsing="false" onAction="#exportar" prefHeight="25.0" prefWidth="247.0" text="Exportar Datos" />
+                 </buttons>
+               </ButtonBar>
+            </children>
+         </HBox>
+      </children>
+   </VBox>
+</AnchorPane>
